@@ -378,6 +378,9 @@ def test_fill_requires_later_quote_and_models_costs(env):
     assert pos["entry_outlay"] == pytest.approx(15 * 1.005 * 1.005)   # + 0.5% fee
     assert desk.state["cash"] == pytest.approx(150 - 15 * 1.005 * 1.005)
     assert pos["review_label"] == "MANUAL"
+    journal = floors.read_csv(root / "output" / "trades.csv")
+    assert journal[0]["status"] == "OPEN"
+    assert float(journal[0]["costs"]) == pytest.approx(15 * 1.005 * 0.005 + 15 * 1.0 * 0.005)
     # restart: same approval file, new Desk instance -> no duplicate fill
     clock.advance(60)
     desk2 = make()

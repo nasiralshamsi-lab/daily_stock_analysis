@@ -912,6 +912,8 @@ class Desk:
             "entry_outlay": notional + entry_fee,
             "entry_costs": entry_fee + units * snap.price_usd * slip, "status": "OPEN",
         }
+        # journal shows costs incurred so far; closing replaces this with the round-trip total
+        self.state["positions"][tid]["costs"] = round(self.state["positions"][tid]["entry_costs"], 6)
 
     def _write_trades(self) -> None:
         rows = list(self.state["closed"]) + list(self.state["positions"].values())
