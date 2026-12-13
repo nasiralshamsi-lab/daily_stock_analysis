@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 - [测试] 修复股票名称解析冷启动超时并发测试的同步竞态：在放行后台抓取前确认两个等待者均已结束并返回空结果，避免 Docker 发布门禁偶发失败。
+- [新功能] 新增独立目录 `grok-floors/`：仅模拟盘（paper-only）的四交易场加密研究台，只读获取 DEX Screener / Hyperliquid 行情，按六条规则筛选，人工批准后才模拟成交，含风控上限、成本模型、CSV 日志与本地 HTML 报告；不接入任何下单接口或钱包密钥，与股票分析主流程无耦合。
 
 <!-- 新条目格式：- [类型] 描述（类型取值：新功能/改进/修复/文档/测试/chore）-->
 <!-- 每条独立一行追加到本段末尾，无需分类标题，合并时冲突最小 -->
