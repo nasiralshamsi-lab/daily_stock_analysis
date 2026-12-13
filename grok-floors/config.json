@@ -1,0 +1,32 @@
+{
+  "_note": "Example PAPER test settings. Edit freely; every number here is an assumption, not advice.",
+  "watchlist_file": "watchlist.csv",
+  "approvals_file": "approvals.csv",
+  "manual_snapshots_file": "manual_snapshots.csv",
+  "output_dir": "output",
+  "interval_seconds": 300,
+  "gates": {
+    "min_liquidity_usd": 40000,
+    "min_volume_h1_usd": 50000,
+    "max_change_m5_pct": 10,
+    "max_sell_to_buy_ratio": 2,
+    "max_closed_losses": 2,
+    "max_data_age_seconds": 600
+  },
+  "approval": { "ttl_seconds": 300 },
+  "paper": {
+    "starting_cash": 150.0,
+    "max_positions": 5,
+    "max_token_pct": 0.10,
+    "max_total_exposure_pct": 0.30,
+    "max_planned_loss_pct": 0.01,
+    "halt_drawdown_pct": 0.05,
+    "fee_pct_per_side": 0.005,
+    "slippage_pct_per_side": 0.005,
+    "fixed_fee_per_side": 0.0,
+    "end_of_session": "mark"
+  },
+  "http": { "timeout_seconds": 10, "retries": 3, "backoff_seconds": 2 },
+  "hyperliquid": { "depth_levels": 10 },
+  "jev": { "enabled": false, "min_a": 0.80, "max_b": 0.20 }
+}
